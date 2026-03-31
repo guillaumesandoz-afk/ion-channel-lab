@@ -1,0 +1,258 @@
+"use client";
+
+import { motion } from 'framer-motion';
+import { ArrowRight, Award, BookOpen, Mail, MapPin, Microscope, Users } from 'lucide-react';
+
+const researchThemes = [
+  {
+    title: 'K2P Channel Biology',
+    text: 'We study TREK, TRAAK, and related two-pore-domain potassium channels to understand how they shape membrane excitability, signaling integration, and channel complex function.',
+  },
+  {
+    title: 'Pain and Migraine',
+    text: 'Our work examines how ion channels regulate sensory pathways in pain and migraine, with a strong focus on mechanism, circuit function, and translational relevance.',
+  },
+  {
+    title: 'Photopharmacology',
+    text: 'We develop light-controllable molecular tools to remotely modulate channel activity and behavior with high spatial and temporal precision.',
+  },
+  {
+    title: 'From Molecules to Behavior',
+    text: 'The lab combines molecular biology, biophysics, chemical biology, imaging, and in vivo approaches to connect channel mechanisms to physiology and disease.',
+  },
+];
+
+const publications = [
+  {
+    year: '2025',
+    title: 'Light-Induced Analgesia: A Drug Free Optical Method for Pain Relief via Activation of TRAAK K+ Channels',
+    journal: 'Nature Communications (favorable revision)',
+  },
+  {
+    year: '2024',
+    title: 'Hijacking of internal calcium dynamics by intracellularly residing viral rhodopsins',
+    journal: 'Nature Communications',
+  },
+  {
+    year: '2023',
+    title: 'A photoswitchable inhibitor of TREK channels controls pain in wild-type intact freely moving animals',
+    journal: 'Nature Communications',
+  },
+  {
+    year: '2021',
+    title: 'KCNE1 is an auxiliary subunit of two distinct ion channel superfamilies',
+    journal: 'Cell',
+  },
+  {
+    year: '2019',
+    title: 'Migraine-associated TRESK mutations increase neuronal excitability through alternative translation initiation and inhibition of TREK',
+    journal: 'Neuron',
+  },
+  {
+    year: '2016',
+    title: 'Heterodimerization within the TREK channel subfamily produces a diverse family of highly regulated potassium channels',
+    journal: 'PNAS',
+  },
+];
+
+const team = [
+  {
+    name: 'Guillaume Sandoz',
+    role: 'Principal Investigator',
+    text: 'CNRS Research Director (DR1), Principal Investigator at the Institute of Biology Valrose in Nice, and Visiting Professor at the University of Torino.',
+  },
+  {
+    name: 'PhD Position',
+    role: 'Open',
+    text: 'Open doctoral position on TREK channels, pain, and light-based pharmacology in a multidisciplinary ion channel environment.',
+  },
+  {
+    name: 'Postdoctoral Scientists',
+    role: 'Open to applications',
+    text: 'We welcome motivated scientists interested in channel biophysics, pain mechanisms, chemical biology, imaging, or photopharmacology.',
+  },
+  {
+    name: 'Students & Collaborators',
+    role: 'Join the lab',
+    text: 'The lab values ambitious, collaborative researchers who enjoy connecting molecular mechanisms with physiology and translational questions.',
+  },
+];
+
+const metrics = [
+  { label: 'Publications', value: '40+' },
+  { label: 'Patents', value: '5' },
+  { label: 'Key areas', value: 'Pain • Migraine • K2P' },
+  { label: 'Approaches', value: 'Biophysics to in vivo' },
+];
+
+function SectionCard({ title, text }: { title: string; text: string }) {
+  return (
+    <div className="h-full rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+      <h3 className="text-xl font-semibold text-slate-950">{title}</h3>
+      <p className="mt-4 text-sm leading-7 text-slate-600">{text}</p>
+    </div>
+  );
+}
+
+export default function Page() {
+  return (
+    <main className="min-h-screen bg-slate-50 text-slate-900">
+      <section className="relative overflow-hidden border-b border-slate-200 bg-white">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(59,130,246,0.08),transparent_35%),radial-gradient(circle_at_bottom_right,rgba(16,185,129,0.08),transparent_30%)]" />
+        <div className="relative mx-auto max-w-7xl px-6 py-20 lg:px-8">
+          <div className="grid items-center gap-12 lg:grid-cols-2">
+            <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+              <div className="inline-flex rounded-full border border-slate-200 bg-white px-4 py-1 text-sm shadow-sm">
+                Biology of Ion Channels Lab
+              </div>
+              <h1 className="mt-6 text-5xl font-semibold tracking-tight text-slate-950 sm:text-6xl">
+                Ion channels, excitability, pain, and light-controlled biology.
+              </h1>
+              <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">
+                We study how K2P channels regulate neuronal excitability in health and disease, and we develop photopharmacological tools to control pain, analgesia, and muscle activity with light.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-4">
+                <a href="#publications" className="rounded-2xl bg-slate-950 px-6 py-4 text-base text-white shadow hover:bg-slate-800">
+                  <span className="inline-flex items-center gap-2">Explore publications <ArrowRight className="h-4 w-4" /></span>
+                </a>
+                <a href="#contact" className="rounded-2xl border border-slate-300 bg-white px-6 py-4 text-base text-slate-900 hover:bg-slate-100">
+                  Contact the lab
+                </a>
+              </div>
+              <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
+                {metrics.map((item) => (
+                  <div key={item.label} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+                    <div className="text-lg font-semibold text-slate-950">{item.value}</div>
+                    <div className="mt-1 text-sm text-slate-500">{item.label}</div>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+
+            <motion.div initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7 }} className="grid gap-4">
+              <div className="rounded-[2rem] border border-slate-200 bg-slate-950 p-8 text-white shadow-xl">
+                <div className="flex items-center gap-3 text-sm text-slate-300">
+                  <Microscope className="h-4 w-4" />
+                  Institute of Biology Valrose · Nice
+                </div>
+                <div className="mt-4 text-2xl font-semibold">Biology of Ion Channels</div>
+                <p className="mt-4 leading-7 text-slate-300">
+                  A multidisciplinary lab integrating molecular biology, cellular physiology, biophysics, chemical biology, single-molecule fluorescence, optogenetics, imaging, and behavior.
+                </p>
+              </div>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+                  <Award className="h-5 w-5" />
+                  <div className="mt-4 text-lg font-semibold">Research vision</div>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">
+                    Deciphering how ion channel complexes shape excitability and translating those findings into precision therapies for neurological disorders.
+                  </p>
+                </div>
+                <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+                  <Users className="h-5 w-5" />
+                  <div className="mt-4 text-lg font-semibold">Recruitment</div>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">
+                    We are looking for motivated scientists to join the lab, including an open PhD position focused on TREK channels and pain using light-based pharmacology.
+                  </p>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-6 py-20 lg:px-8" id="research">
+        <div className="max-w-3xl">
+          <p className="text-sm font-medium uppercase tracking-[0.2em] text-slate-500">Research</p>
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
+            A channel-centered view of neuronal function and disease.
+          </h2>
+        </div>
+        <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+          {researchThemes.map((item) => (
+            <motion.div key={item.title} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.45 }}>
+              <SectionCard title={item.title} text={item.text} />
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      <section className="border-y border-slate-200 bg-white" id="publications">
+        <div className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-sm font-medium uppercase tracking-[0.2em] text-slate-500">Selected publications</p>
+              <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
+                Recent and representative work from the lab.
+              </h2>
+            </div>
+          </div>
+          <div className="mt-12 grid gap-5">
+            {publications.map((pub) => (
+              <div key={pub.title} className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                  <div className="max-w-4xl">
+                    <div className="text-lg font-semibold text-slate-950">{pub.title}</div>
+                    <div className="mt-2 text-sm leading-6 text-slate-600">{pub.journal}</div>
+                  </div>
+                  <div className="w-fit rounded-full bg-slate-100 px-3 py-1 text-sm text-slate-700">{pub.year}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-6 py-20 lg:px-8" id="team">
+        <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr]">
+          <div>
+            <p className="text-sm font-medium uppercase tracking-[0.2em] text-slate-500">Team</p>
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
+              A lab built around ion channel physiology and innovation.
+            </h2>
+            <p className="mt-5 max-w-2xl text-base leading-7 text-slate-600">
+              The group develops mechanistic and translational projects at the interface of channel biophysics, neuroscience, and light-controlled pharmacology.
+            </p>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2">
+            {team.map((member) => (
+              <div key={member.name} className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+                <div className="text-lg font-semibold text-slate-950">{member.name}</div>
+                <div className="mt-1 text-sm font-medium text-slate-500">{member.role}</div>
+                <p className="mt-4 text-sm leading-7 text-slate-600">{member.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-slate-200 bg-slate-950 text-white" id="contact">
+        <div className="mx-auto grid max-w-7xl gap-12 px-6 py-20 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
+          <div>
+            <p className="text-sm font-medium uppercase tracking-[0.2em] text-slate-400">Contact</p>
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
+              Get in touch or apply to join the lab.
+            </h2>
+            <div className="mt-8 space-y-4 text-slate-300">
+              <div className="flex items-center gap-3"><MapPin className="h-4 w-4" />Institute of Biology Valrose, Université Côte d’Azur, Nice</div>
+              <div className="flex items-center gap-3"><Mail className="h-4 w-4" />contact@ionchannels-lab.org</div>
+              <div className="flex items-center gap-3"><BookOpen className="h-4 w-4" />Opportunities for PhD students, postdocs, and collaborations</div>
+            </div>
+          </div>
+
+          <div className="rounded-[2rem] border border-white/10 bg-white/5 p-8 shadow-2xl backdrop-blur">
+            <div className="text-xl font-semibold text-white">Contact form</div>
+            <form className="mt-6 grid gap-4 sm:grid-cols-2" action="mailto:contact@ionchannels-lab.org" method="post" encType="text/plain">
+              <input placeholder="First name" className="rounded-xl border border-white/10 bg-white/10 px-4 py-3 text-white placeholder:text-slate-400 outline-none" />
+              <input placeholder="Last name" className="rounded-xl border border-white/10 bg-white/10 px-4 py-3 text-white placeholder:text-slate-400 outline-none" />
+              <input placeholder="Email" className="rounded-xl border border-white/10 bg-white/10 px-4 py-3 text-white placeholder:text-slate-400 outline-none sm:col-span-2" />
+              <input placeholder="Subject" className="rounded-xl border border-white/10 bg-white/10 px-4 py-3 text-white placeholder:text-slate-400 outline-none sm:col-span-2" />
+              <textarea placeholder="Tell us about your project, application, or collaboration idea" className="min-h-[140px] rounded-xl border border-white/10 bg-white/10 px-4 py-3 text-white placeholder:text-slate-400 outline-none sm:col-span-2" />
+              <button type="submit" className="mt-2 rounded-2xl bg-white px-6 py-4 text-base font-medium text-slate-950 hover:bg-slate-100 sm:col-span-2 sm:w-fit">Send message</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
